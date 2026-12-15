@@ -144,7 +144,6 @@
 
       .player-bar {
         border: 1.5px solid var(--ink);
-        border-top: none;
         padding: 12px 16px;
         display: flex;
         align-items: center;
@@ -195,6 +194,49 @@
         color: var(--muted);
         flex-shrink: 0;
         font-variant-numeric: tabular-nums;
+      }
+
+      .volume-wrap {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      .volume-wrap input[type="range"] {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 90px;
+        height: 3px;
+        background: #ddd;
+        outline: none;
+        cursor: pointer;
+      }
+
+      .volume-wrap input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 12px;
+        height: 12px;
+        background: var(--paper);
+        border: 1.5px solid var(--ink);
+        cursor: pointer;
+      }
+
+      .volume-wrap input[type="range"]::-webkit-slider-thumb:hover {
+        background: var(--lime);
+      }
+
+      .volume-wrap input[type="range"]::-moz-range-thumb {
+        width: 10px;
+        height: 10px;
+        border-radius: 0;
+        background: var(--paper);
+        border: 1.5px solid var(--ink);
+        cursor: pointer;
+      }
+
+      .volume-wrap input[type="range"]::-moz-range-thumb:hover {
+        background: var(--lime);
       }
 
       .progress-wrap {
@@ -308,7 +350,7 @@
             </div>
             <span class="playlist-duration">4:17</span>
           </div>
-           <div class="playlist-item" data-index="5" data-src="music/shatter.mp3">
+          <div class="playlist-item" data-index="5" data-src="music/shatter.mp3">
             <span class="playlist-num">6</span>
             <div class="playlist-info">
               <div class="playlist-title">
@@ -352,7 +394,9 @@
             <span class="playlist-num">10</span>
             <div class="playlist-info">
               <div class="playlist-title">
-                <a href="https://youtu.be/e4ZrjcINcls" target="_blank" rel="noopener">shiritai seijin no pipipi search</a>
+                <a href="https://youtu.be/e4ZrjcINcls" target="_blank" rel="noopener"
+                  >shiritai seijin no pipipi search</a
+                >
               </div>
               <div class="playlist-artist">wotoha</div>
             </div>
@@ -558,11 +602,17 @@
             </div>
             <span class="playlist-duration">3:59</span>
           </div>
-          <div class="playlist-item" data-index="30" data-src="music/pinakanakakapagngitngitngitngitangpagsisinungasinungalingan.mp3">
+          <div
+            class="playlist-item"
+            data-index="30"
+            data-src="music/pinakanakakapagngitngitngitngitangpagsisinungasinungalingan.mp3"
+          >
             <span class="playlist-num">31</span>
             <div class="playlist-info">
               <div class="playlist-title">
-                <a href="https://youtu.be/WFTtlevKTnA" target="_blank" rel="noopener">pinakanakakapagngitngitngitngitangpagsisinungasinungalingan</a>
+                <a href="https://youtu.be/WFTtlevKTnA" target="_blank" rel="noopener"
+                  >pinakanakakapagngitngitngitngitangpagsisinungasinungalingan</a
+                >
               </div>
               <div class="playlist-artist">dasu</div>
             </div>
@@ -588,7 +638,7 @@
             </div>
             <span class="playlist-duration">3:11</span>
           </div>
-           <div class="playlist-item" data-index="33" data-src="music/clover.mp3">
+          <div class="playlist-item" data-index="33" data-src="music/clover.mp3">
             <span class="playlist-num">34</span>
             <div class="playlist-info">
               <div class="playlist-title">
@@ -632,7 +682,9 @@
             <span class="playlist-num">38</span>
             <div class="playlist-info">
               <div class="playlist-title">
-                <a href="https://youtu.be/D2PC7Ish_YU" target="_blank" rel="noopener">higanbana milk tea (roundtable reprise)</a>
+                <a href="https://youtu.be/D2PC7Ish_YU" target="_blank" rel="noopener"
+                  >higanbana milk tea (roundtable reprise)</a
+                >
               </div>
               <div class="playlist-artist">flavor foley</div>
             </div>
@@ -702,7 +754,9 @@
             <span class="playlist-num">45</span>
             <div class="playlist-info">
               <div class="playlist-title">
-                <a href="https://youtu.be/h9o1aldW9Ls" target="_blank" rel="noopener">abstruse dilemma ('d' crystal remix)</a>
+                <a href="https://youtu.be/h9o1aldW9Ls" target="_blank" rel="noopener"
+                  >abstruse dilemma ('d' crystal remix)</a
+                >
               </div>
               <div class="playlist-artist">d-d-dice, ashrount</div>
             </div>
@@ -748,7 +802,7 @@
             </div>
             <span class="playlist-duration">2:37</span>
           </div>
-           <div class="playlist-item" data-index="49" data-src="music/mysecretrecipe.mp3">
+          <div class="playlist-item" data-index="49" data-src="music/mysecretrecipe.mp3">
             <span class="playlist-num">50</span>
             <div class="playlist-info">
               <div class="playlist-title">
@@ -788,6 +842,10 @@
           </div>
           <span class="player-track-name" id="playerTrackName">select a track</span>
           <span class="player-time" id="playerTime">0:00 / 0:00</span>
+          <div class="volume-wrap">
+            <button class="player-btn" id="muteBtn">vol</button>
+            <input type="range" id="volumeSlider" min="0" max="100" value="100" aria-label="volume" />
+          </div>
           <div class="progress-wrap" id="progressWrap">
             <div class="progress-bar" id="progressBar"></div>
           </div>
@@ -912,13 +970,28 @@
         loadTrack(current === items.length - 1 ? 0 : current + 1);
       });
 
-      progressWrap.addEventListener('click', e => {
+      progressWrap.addEventListener("click", (e) => {
         if (!audio.duration) return;
         e.stopPropagation();
         const rect = progressWrap.getBoundingClientRect();
         const pct = (e.clientX - rect.left) / rect.width;
         audio.currentTime = pct * audio.duration;
-        progressBar.style.width = (pct * 100) + '%';
+        progressBar.style.width = pct * 100 + "%";
+      });
+
+      const volumeSlider = document.getElementById("volumeSlider");
+      const muteBtn = document.getElementById("muteBtn");
+
+      volumeSlider.addEventListener("input", () => {
+        audio.volume = volumeSlider.value / 100;
+        audio.muted = false;
+        muteBtn.textContent = audio.volume === 0 ? "muted" : "vol";
+      });
+
+      muteBtn.addEventListener("click", () => {
+        audio.muted = !audio.muted;
+        muteBtn.textContent = audio.muted ? "muted" : "vol";
+        muteBtn.classList.toggle("playing", audio.muted);
       });
     </script>
   </body>
