@@ -37,4 +37,5 @@ lace.moe/
 
 ## extra
 
-all the art, writing, and design here are mine **unless i say otherwise**! the music belongs to the artists (respective youtube links are hyperlinked in the titles), so please go support them ^w^
+- all the art, writing, and design here are mine **unless i say otherwise**! the music belongs to the artists (respective youtube links are hyperlinked in the playlist titles), so please go support them! ^w^
+- fonts used are [im fell english](https://fonts.google.com/specimen/IM+Fell+English), [inconsolata](https://fonts.google.com/specimen/Inconsolata), and [caveat](https://fonts.google.com/specimen/Caveat)
