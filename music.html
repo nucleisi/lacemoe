@@ -278,11 +278,8 @@
       <section class="scatter clearfix">
         <h2>what i'm listening to</h2>
         <p>
-          this is synced to my spotify via last.fm! it updates automatically so whatever's here is actually what i'm
+          this widget is synced to my spotify! it updates automatically so whatever's here is actually what i'm
           actively listening to right now (or last played if i'm not listening to anything).
-        </p>
-        <p>
-          also last.fm made this stupid api paid only so it doesn't work anymore. but pretend it works. please
         </p>
 
         <div class="now-playing-big" id="lfmWidget">
@@ -891,27 +888,49 @@
     </footer>
 
     <script>
-      const LASTFM_KEY = "0cfbef81469d57332756e79b46f4067f";
-      const LASTFM_USER = "nucleisi";
+    const LB_USER = "leisi";
 
-      fetch(
-        `https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${LASTFM_USER}&api_key=${LASTFM_KEY}&format=json&limit=1`
-      )
-        .then((r) => r.json())
-        .then((data) => {
-          const track = data.recenttracks.track[0];
-          const isLive = track["@attr"] && track["@attr"].nowplaying;
-          const art = track.image.find((i) => i.size === "large")["#text"];
-          document.getElementById("lfmStatus").textContent = isLive ? "now playing" : "last played";
-          document.getElementById("lfmTrack").textContent = track.name;
-          document.getElementById("lfmArtist").textContent = track.artist["#text"];
-          if (art) document.getElementById("lfmArt").src = art;
-          else document.getElementById("lfmArt").style.display = "none";
-        })
-        .catch(() => {
-          document.getElementById("lfmStatus").textContent = "couldn't load";
-          document.getElementById("lfmArt").style.display = "none";
-        });
+    async function loadNowPlaying() {
+      try {
+        const base = `https://api.listenbrainz.org/1/user/${LB_USER}`;
+
+        let data = await (await fetch(`${base}/playing-now`)).json();
+        let listen = data.payload.listens[0];
+        const isLive = !!listen;
+
+        if (!listen) {
+          data = await (await fetch(`${base}/listens?count=1`)).json();
+          listen = data.payload.listens[0];
+        }
+
+        const meta = listen.track_metadata;
+        const map = meta.mbid_mapping;
+        const art =
+          map && map.caa_id && map.caa_release_mbid
+            ? `https://coverartarchive.org/release/${map.caa_release_mbid}/${map.caa_id}-250.jpg`
+            : null;
+
+        document.getElementById("lfmStatus").textContent = isLive ? "now playing" : "last played";
+        document.getElementById("lfmTrack").textContent = meta.track_name;
+        document.getElementById("lfmArtist").textContent = meta.artist_name;
+
+        const artEl = document.getElementById("lfmArt");
+        if (art) {
+          artEl.src = art;
+          artEl.style.display = "";
+        } else {
+          artEl.style.display = "none";
+        }
+      } catch (e) {
+        document.getElementById("lfmStatus").textContent = "couldn't load";
+        document.getElementById("lfmArt").style.display = "none";
+      }
+    }
+
+    loadNowPlaying();
+    setInterval(() => {
+      if (!document.hidden) loadNowPlaying();
+    }, 60000);
 
       const audio = document.getElementById("audioPlayer");
       const playBtn = document.getElementById("playBtn");
