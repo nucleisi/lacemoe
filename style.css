@@ -487,8 +487,8 @@ h1, h2, h3 {
 
 .under-construction {
   border: 1.5px solid var(--ink);
-  padding: 10px 14px;
-  font-size: 12px;
+  padding: 6px 10px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   display: inline-flex;
