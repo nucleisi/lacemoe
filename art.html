@@ -236,8 +236,8 @@
 
       <div class="art-filters">
         <button class="filter-btn active" data-filter="all">all</button>
-        <button class="filter-btn" data-filter="2027">2027</button>
         <button class="filter-btn" data-filter="2026">2026</button>
+        <button class="filter-btn" data-filter="2027">2027</button>
         <span class="sort-label">sort:</span>
         <button class="filter-btn sort-btn active" data-sort="newest">newest</button>
         <button class="filter-btn sort-btn" data-sort="oldest">oldest</button>
@@ -424,7 +424,7 @@
           if (ya !== yb) return currentSort === "newest" ? yb - ya : ya - yb;
           const ia = +a.dataset.index,
             ib = +b.dataset.index;
-          return currentSort === "newest" ? ia - ib : ib - ia;
+          return currentSort === "newest" ? ib - ia : ia - ib;
         });
       }
 
