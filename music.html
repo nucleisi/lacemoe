@@ -1013,25 +1013,38 @@
       const muteBtn = document.getElementById("muteBtn");
 
       const MAX_VOLUME = 0.5;
+      let lastVolume = Number(volumeSlider.value) || 100;
 
-    function applyVolume() {
-      audio.volume = (volumeSlider.value / 100) * MAX_VOLUME;
-    }
+      function applyVolume() {
+        audio.volume = (volumeSlider.value / 100) * MAX_VOLUME;
+      }
 
-    applyVolume();
+      function updateMuteUI() {
+        const isMuted = audio.muted || Number(volumeSlider.value) === 0;
+        muteBtn.textContent = isMuted ? "muted" : "vol";
+        muteBtn.classList.toggle("playing", isMuted);
+      }
 
-    volumeSlider.addEventListener("input", () => {
       applyVolume();
-      audio.muted = false;
-      muteBtn.textContent = volumeSlider.value === "0" ? "muted" : "vol";
-      muteBtn.classList.remove("playing");
-    });
+      updateMuteUI();
 
-    muteBtn.addEventListener("click", () => {
-      audio.muted = !audio.muted;
-      muteBtn.textContent = audio.muted ? "muted" : "vol";
-      muteBtn.classList.toggle("playing", audio.muted);
-    });
+      volumeSlider.addEventListener("input", () => {
+        applyVolume();
+        audio.muted = false;
+        if (Number(volumeSlider.value) > 0) lastVolume = Number(volumeSlider.value);
+        updateMuteUI();
+      });
+
+      muteBtn.addEventListener("click", () => {
+        if (Number(volumeSlider.value) === 0) {
+          volumeSlider.value = lastVolume;
+          audio.muted = false;
+          applyVolume();
+        } else {
+          audio.muted = !audio.muted;
+        }
+        updateMuteUI();
+      });
     </script>
   </body>
 </html>
