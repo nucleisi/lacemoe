@@ -1,20 +1,40 @@
 # [lace.moe](https://lace.moe)
 
-my personal website. built with html, css, and a little bit of js!
+my personal website, made with html, css, and a little bit of js!
+
+![preview](assets/preview.png)
 
 ## pages
-- **main** — landing page
-- **about** — who i am and stuff
-- **interests** — things i like
-- **rambling** — blog-ish thing
-- **art** — gallery of drawings
-- **music** — some songs i like
-- **links** — other places to find me
-- **identity** — talks about identity stuff
-- **private** — mostly talks about my twitter private account ← hidden subpage
+
+| page | what's there |
+| --- | --- |
+| [main](https://lace.moe/) | landing page |
+| [about](https://lace.moe/about) | who i am |
+| [identity](https://lace.moe/identity) | talks about identity things |
+| [interests](https://lace.moe/interests) | things i like |
+| [rambling](https://lace.moe/rambling) | blog-ish thing |
+| [art](https://lace.moe/art) | gallery of [some] drawings i've made |
+| [music](https://lace.moe/music) | some songs i like, plus a widget of what i'm listening to |
+| [links](https://lace.moe/links) | other places to find me |
 
 ## structure
-- `assets/` — images, favicon, etc
-- `assets/music/` — mp3 files for the music page
-- `assets/art/` — images for the art gallery
-- `style.css` — all the styles
+
+```
+lace.moe/
+├── index.html
+├── about.html
+├── interests.html
+├── rambling.html
+├── music.html
+├── art.html
+├── links.html
+├── identity.html
+├── style.css          # [most of] the styles are here
+└── assets/
+    ├── art/           # images for the art gallery
+    └── music/         # mp3 files for the music page
+```
+
+## extra
+
+all the art, writing, and design here are mine **unless i say otherwise**! the music belongs to the artists (respective youtube links are hyperlinked in the titles), so please go support them ^w^
