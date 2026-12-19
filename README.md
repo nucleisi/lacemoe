@@ -2,7 +2,7 @@
 
 my personal website, made with html, css, and a little bit of js!
 
-![preview](assets/preview.png)
+![preview](assets/preview.gif)
 
 ## pages
 
