@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -38,6 +38,14 @@
       .filter-btn.active {
         background: var(--ink);
         color: var(--paper);
+      }
+
+      .sort-label {
+        font-family: "Inconsolata", monospace;
+        font-size: 12px;
+        letter-spacing: 0.07em;
+        align-self: center;
+        margin-left: 14px;
       }
 
       .art-grid {
@@ -228,7 +236,11 @@
 
       <div class="art-filters">
         <button class="filter-btn active" data-filter="all">all</button>
+        <button class="filter-btn" data-filter="2027">2027</button>
         <button class="filter-btn" data-filter="2026">2026</button>
+        <span class="sort-label">sort:</span>
+        <button class="filter-btn sort-btn active" data-sort="newest">newest</button>
+        <button class="filter-btn sort-btn" data-sort="oldest">oldest</button>
       </div>
 
       <div class="art-grid" id="artGrid">
@@ -364,6 +376,14 @@
             <div class="art-item-tags"><span class="tag">2026</span></div>
           </div>
         </div>
+
+        <div class="art-item" data-year="2026" data-title="axolotls" data-index="18">
+          <img src="assets/art/prplaxolotl.png" alt="axolotls" />
+          <div class="art-item-meta">
+            <span class="art-item-title">axolotls</span>
+            <div class="art-item-tags"><span class="tag">2026</span></div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -387,13 +407,30 @@
     </footer>
 
     <script>
-      const filterBtns = document.querySelectorAll(".filter-btn");
+      const filterBtns = document.querySelectorAll(".filter-btn[data-filter]");
+      const sortBtns = document.querySelectorAll(".sort-btn");
       const artItems = Array.from(document.querySelectorAll(".art-item"));
       let currentFilter = "all";
+      let currentSort = "newest";
       let visibleItems = artItems;
       let currentIndex = 0;
 
       const grid = document.getElementById("artGrid");
+
+      function sortedItems() {
+        return artItems.slice().sort((a, b) => {
+          const ya = +a.dataset.year,
+            yb = +b.dataset.year;
+          if (ya !== yb) return currentSort === "newest" ? yb - ya : ya - yb;
+          const ia = +a.dataset.index,
+            ib = +b.dataset.index;
+          return currentSort === "newest" ? ia - ib : ib - ia;
+        });
+      }
+
+      function updateVisible() {
+        visibleItems = sortedItems().filter((i) => !i.hasAttribute("data-hidden"));
+      }
 
       function getColumnCount() {
         const w = window.innerWidth;
@@ -412,7 +449,7 @@
           grid.appendChild(col);
           cols.push(col);
         }
-        artItems.forEach((item) => {
+        sortedItems().forEach((item) => {
           if (item.hasAttribute("data-hidden")) {
             cols[0].appendChild(item);
             return;
@@ -447,7 +484,17 @@
               item.dataset.hidden = "";
             }
           });
-          visibleItems = artItems.filter((item) => !item.hasAttribute("data-hidden"));
+          updateVisible();
+          layoutGrid();
+        });
+      });
+
+      sortBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          sortBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentSort = btn.dataset.sort;
+          updateVisible();
           layoutGrid();
         });
       });
@@ -487,7 +534,7 @@
 
       artItems.forEach((item) => {
         item.addEventListener("click", () => {
-          visibleItems = artItems.filter((i) => !i.hasAttribute("data-hidden"));
+          updateVisible();
           const idx = visibleItems.indexOf(item);
           openLightbox(idx);
         });
