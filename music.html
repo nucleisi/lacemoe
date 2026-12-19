@@ -1012,17 +1012,26 @@
       const volumeSlider = document.getElementById("volumeSlider");
       const muteBtn = document.getElementById("muteBtn");
 
-      volumeSlider.addEventListener("input", () => {
-        audio.volume = volumeSlider.value / 100;
-        audio.muted = false;
-        muteBtn.textContent = audio.volume === 0 ? "muted" : "vol";
-      });
+      const MAX_VOLUME = 0.5;
 
-      muteBtn.addEventListener("click", () => {
-        audio.muted = !audio.muted;
-        muteBtn.textContent = audio.muted ? "muted" : "vol";
-        muteBtn.classList.toggle("playing", audio.muted);
-      });
+    function applyVolume() {
+      audio.volume = (volumeSlider.value / 100) * MAX_VOLUME;
+    }
+
+    applyVolume();
+
+    volumeSlider.addEventListener("input", () => {
+      applyVolume();
+      audio.muted = false;
+      muteBtn.textContent = volumeSlider.value === "0" ? "muted" : "vol";
+      muteBtn.classList.remove("playing");
+    });
+
+    muteBtn.addEventListener("click", () => {
+      audio.muted = !audio.muted;
+      muteBtn.textContent = audio.muted ? "muted" : "vol";
+      muteBtn.classList.toggle("playing", audio.muted);
+    });
     </script>
   </body>
 </html>
