@@ -887,35 +887,29 @@
     </footer>
 
     <script>
-    const LB_USER = "leisi";
+    const WORKER_URL = "https://now-playing.leisi.workers.dev/";
 
     async function loadNowPlaying() {
       try {
-        const base = `https://api.listenbrainz.org/1/user/${LB_USER}`;
+        const res = await fetch(WORKER_URL);
+        const data = await res.json();
 
-        let data = await (await fetch(`${base}/playing-now`)).json();
-        let listen = data.payload.listens[0];
-        const isLive = !!listen;
-
-        if (!listen) {
-          data = await (await fetch(`${base}/listens?count=1`)).json();
-          listen = data.payload.listens[0];
+        if (!data.track) {
+          document.getElementById("lfmStatus").textContent = "nothing played yet";
+          document.getElementById("lfmArt").style.display = "none";
+          return;
         }
 
-        const meta = listen.track_metadata;
-        const map = meta.mbid_mapping;
-        const art =
-          map && map.caa_id && map.caa_release_mbid
-            ? `https://coverartarchive.org/release/${map.caa_release_mbid}/${map.caa_id}-250.jpg`
-            : null;
+        const isRecent = data.updatedAt && (Date.now() - data.updatedAt) < 10 * 60 * 1000;
+        const isLive = Boolean(data.isPlaying && isRecent);
 
         document.getElementById("lfmStatus").textContent = isLive ? "now playing" : "last played";
-        document.getElementById("lfmTrack").textContent = meta.track_name;
-        document.getElementById("lfmArtist").textContent = meta.artist_name;
+        document.getElementById("lfmTrack").textContent = data.track;
+        document.getElementById("lfmArtist").textContent = data.artist;
 
         const artEl = document.getElementById("lfmArt");
-        if (art) {
-          artEl.src = art;
+        if (data.art) {
+          artEl.src = data.art;
           artEl.style.display = "";
         } else {
           artEl.style.display = "none";
@@ -929,7 +923,7 @@
     loadNowPlaying();
     setInterval(() => {
       if (!document.hidden) loadNowPlaying();
-    }, 60000);
+    }, 15000);
 
       const audio = document.getElementById("audioPlayer");
       const playBtn = document.getElementById("playBtn");
